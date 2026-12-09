@@ -47,6 +47,7 @@ RUN \
         unzip \
         wget \
         xz-utils \
+        cmake \
  && cd /opt/ \
  && git clone https://github.com/mxe/mxe.git \
  && cd mxe \
@@ -57,3 +58,5 @@ RUN \
 RUN cd /opt/mxe && make clean-junk
 
 ENV PATH="$PATH:/opt/mxe/usr/bin"
+ENV LANG=en_US.UTF-8
+ENV LC_ALL=en_US.UTF-8
