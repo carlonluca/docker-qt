@@ -1,0 +1,62 @@
+FROM ubuntu:stonking
+
+RUN \
+    export DEBIAN_FRONTEND=noninteractive \
+ && apt-get update \
+ && apt-get upgrade -y \
+ && apt-get install -y build-essential \
+        autoconf \
+        automake \
+        autopoint \
+        bash \
+        bison \
+        bzip2 \
+        clang \
+        flex \
+        g++-16 \
+        gettext \
+        git \
+        gperf \
+        intltool \
+        libc6-dev-i386 \
+        libclang-dev \
+        libgdk-pixbuf-2.0-dev \
+        libltdl-dev \
+        libgl-dev \
+        libpcre2-dev \
+        libssl-dev \
+        libtool-bin \
+        libxml-parser-perl \
+        llvm-dev \
+        lzip \
+        make \
+        openssl \
+        p7zip-full \
+        patch \
+        perl \
+        python3 \
+        python3-mako \
+        python3-yaml \
+        python3-packaging \
+        python3-pkg-resources \
+        python3-setuptools \
+        python-is-python3 \
+        ruby \
+        sed \
+        sqlite3 \
+        unzip \
+        wget \
+        xz-utils \
+        cmake \
+ && cd /opt/ \
+ && git clone https://github.com/mxe/mxe.git \
+ && cd mxe \
+ && git checkout 5dc0833c8bfdfffb6c87e2e653636979dd3a888e \
+ && make qt6 --jobs=20 JOBS=40 MXE_PLUGIN_DIRS=plugins/gcc16 \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN cd /opt/mxe && make clean-junk
+
+ENV PATH="$PATH:/opt/mxe/usr/bin"
+ENV LANG=en_US.UTF-8
+ENV LC_ALL=en_US.UTF-8
